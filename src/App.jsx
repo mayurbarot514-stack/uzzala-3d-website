@@ -11,7 +11,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 import Navbar from './components/Navbar';
-import LoadingScreen from './components/LoadingScreen';
 import HeroSection from './components/HeroSection';
 import ProductionHUD from './components/three/ProductionHUD';
 import AboutSection from './components/AboutSection';
@@ -29,8 +28,31 @@ gsap.registerPlugin(ScrollTrigger);
 
 const PlantCanvas = lazy(() => import('./components/three/PlantCanvas'));
 
+class PlantSceneErrorBoundary extends React.Component {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error) {
+    console.error('The 3D plant visualization failed to load.', error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="scene-fallback" role="status">
+          <span>3D VISUALIZATION UNAVAILABLE</span>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
 export default function App() {
-  const [loading, setLoading] = useState(true);
   const [sceneReady, setSceneReady] = useState(false);
   const scrollProgressRef = useRef(0);
   const progressListenersRef = useRef([]);
@@ -56,10 +78,6 @@ export default function App() {
 
   const handleCanvasReady = useCallback(() => {
     setSceneReady(true);
-  }, []);
-
-  const handleLoadingComplete = useCallback(() => {
-    setLoading(false);
   }, []);
 
   useEffect(() => {
@@ -169,16 +187,11 @@ export default function App() {
       <div className="noise-overlay" />
 
       {/* Live Production Journey Telemetry HUD */}
-      {!loading && (
+      {sceneReady && (
         <ProductionHUD
           subscribeToProgress={subscribeToProgress}
           onStageJump={handleStageJump}
         />
-      )}
-
-      {/* Industrial Preloader */}
-      {loading && (
-        <LoadingScreen ready={sceneReady} onLoaded={handleLoadingComplete} />
       )}
 
       {/* Minimal Sticky Navigation */}
@@ -190,13 +203,18 @@ export default function App() {
             --- COMPLETE 9-STAGE 3D INDUSTRIAL PRODUCTION JOURNEY SCROLL TRACK ---
             ========================================================================= */}
         <div id="hero-journey-container" style={{ position: 'relative' }}>
-          <div id="journey-canvas" className="canvas-container">
-            <Suspense fallback={null}>
-              <PlantCanvas
-                journeyProgressRef={scrollProgressRef}
-                onCreated={handleCanvasReady}
-              />
-            </Suspense>
+          <div
+            id="journey-canvas"
+            className={`canvas-container${sceneReady ? ' is-3d-ready' : ''}`}
+          >
+            <PlantSceneErrorBoundary>
+              <Suspense fallback={null}>
+                <PlantCanvas
+                  journeyProgressRef={scrollProgressRef}
+                  onCreated={handleCanvasReady}
+                />
+              </Suspense>
+            </PlantSceneErrorBoundary>
           </div>
 
           {/* Section 01: Hero Opening View */}
