@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import useDisposableMaterials from '../useDisposableMaterials';
 
 // SCENE 3: LARGE ANAEROBIC DIGESTER WITH CUTAWAY INTERNAL PROCESS
 export default function CutawayDigester({ scrollProgressRef }) {
@@ -24,6 +25,11 @@ export default function CutawayDigester({ scrollProgressRef }) {
     const scrollProgress = scrollProgressRef.current;
     const isCutawayActive = scrollProgress >= 0.3 && scrollProgress <= 0.4;
 
+    if (bubbleParticlesRef.current) {
+      bubbleParticlesRef.current.visible = isCutawayActive;
+    }
+    if (!isCutawayActive) return;
+
     // Internal agitator shaft rotation
     if (agitatorShaftRef.current) {
       agitatorShaftRef.current.rotation.y += delta * 1.8;
@@ -34,50 +40,51 @@ export default function CutawayDigester({ scrollProgressRef }) {
     }
     // Animate rising methane bubbles
     if (bubbleParticlesRef.current) {
-      bubbleParticlesRef.current.visible = isCutawayActive;
-      if (isCutawayActive) {
-        const positions = bubbleParticlesRef.current.geometry.attributes.position.array;
-        for (let i = 0; i < bubbleCount; i++) {
-          positions[i * 3 + 1] += delta * 2.2;
-          if (positions[i * 3 + 1] > 9.5) {
-            positions[i * 3 + 1] = 1.0;
-          }
+      const positions = bubbleParticlesRef.current.geometry.attributes.position.array;
+      for (let i = 0; i < bubbleCount; i++) {
+        positions[i * 3 + 1] += delta * 2.2;
+        if (positions[i * 3 + 1] > 9.5) {
+          positions[i * 3 + 1] = 1.0;
         }
-        bubbleParticlesRef.current.geometry.attributes.position.needsUpdate = true;
       }
+      bubbleParticlesRef.current.geometry.attributes.position.needsUpdate = true;
     }
   });
 
   // Materials
-  const stainlessSteel = new THREE.MeshStandardMaterial({
-    color: '#D8DCDA',
-    metalness: 0.9,
-    roughness: 0.2
-  });
-
-  const darkSteel = new THREE.MeshStandardMaterial({
-    color: '#262A29',
-    metalness: 0.85,
-    roughness: 0.35
-  });
-
-  const domeGreen = new THREE.MeshStandardMaterial({
-    color: '#3B6B48',
-    metalness: 0.55,
-    roughness: 0.4
-  });
-
-  const liquidSlurry = new THREE.MeshStandardMaterial({
-    color: '#3F3127',
-    roughness: 0.6,
-    metalness: 0.1
-  });
-
-  const heatingCoilBronze = new THREE.MeshStandardMaterial({
-    color: '#B45309',
-    metalness: 0.8,
-    roughness: 0.3
-  });
+  const [
+    stainlessSteel,
+    darkSteel,
+    domeGreen,
+    liquidSlurry,
+    heatingCoilBronze,
+  ] = useDisposableMaterials(() => [
+    new THREE.MeshStandardMaterial({
+      color: '#D8DCDA',
+      metalness: 0.9,
+      roughness: 0.2,
+    }),
+    new THREE.MeshStandardMaterial({
+      color: '#262A29',
+      metalness: 0.85,
+      roughness: 0.35,
+    }),
+    new THREE.MeshStandardMaterial({
+      color: '#3B6B48',
+      metalness: 0.55,
+      roughness: 0.4,
+    }),
+    new THREE.MeshStandardMaterial({
+      color: '#3F3127',
+      roughness: 0.6,
+      metalness: 0.1,
+    }),
+    new THREE.MeshStandardMaterial({
+      color: '#B45309',
+      metalness: 0.8,
+      roughness: 0.3,
+    }),
+  ]);
 
   return (
     <group position={[-14, 0, 2]}>

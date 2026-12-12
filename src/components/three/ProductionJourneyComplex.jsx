@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 
 import RawMaterialIntake from './modules/RawMaterialIntake';
@@ -12,12 +11,16 @@ import BiogasUpgradingPSA from './modules/BiogasUpgradingPSA';
 import CompressionStorage from './modules/CompressionStorage';
 import FinalProductDispatch from './modules/FinalProductDispatch';
 import DigestateFertilizerStream from './modules/DigestateFertilizerStream';
+import useDisposableMaterials from './useDisposableMaterials';
 
 // THE COMPLETE 9-STAGE PHOTOREALISTIC INDUSTRIAL PRODUCTION JOURNEY COMPLEX
 export default function ProductionJourneyComplex({ scrollProgressRef }) {
   const flareFlameRef = useRef();
 
   useFrame((state) => {
+    const progress = scrollProgressRef.current;
+    if (progress < 0.4 || progress > 0.62) return;
+
     // Flare flame organic flutter
     if (flareFlameRef.current) {
       flareFlameRef.current.scale.y = 1 + Math.sin(state.clock.elapsedTime * 9) * 0.18;
@@ -25,10 +28,11 @@ export default function ProductionJourneyComplex({ scrollProgressRef }) {
     }
   });
 
-  const concretePad = new THREE.MeshStandardMaterial({ color: '#1B1E1D', roughness: 0.9, metalness: 0.05 });
-  const darkSteel = new THREE.MeshStandardMaterial({ color: '#202423', metalness: 0.88, roughness: 0.32 });
-  const yellowLine = new THREE.MeshStandardMaterial({ color: '#CA8A04', roughness: 0.5 });
-  const asphaltRoad = new THREE.MeshStandardMaterial({ color: '#151716', roughness: 0.92 });
+  const [concretePad, darkSteel, yellowLine] = useDisposableMaterials(() => [
+    new THREE.MeshStandardMaterial({ color: '#1B1E1D', roughness: 0.9, metalness: 0.05 }),
+    new THREE.MeshStandardMaterial({ color: '#202423', metalness: 0.88, roughness: 0.32 }),
+    new THREE.MeshStandardMaterial({ color: '#CA8A04', roughness: 0.5 }),
+  ]);
 
   return (
     <group position={[0, -2, 0]}>
@@ -53,28 +57,28 @@ export default function ProductionJourneyComplex({ scrollProgressRef }) {
       <RawMaterialIntake />
 
       {/* Stage 02: Pre-Processing Machinery */}
-      <PreProcessingFacility />
+      <PreProcessingFacility scrollProgressRef={scrollProgressRef} />
 
       {/* Stage 03: Anaerobic Digester with Cutaway View */}
       <CutawayDigester scrollProgressRef={scrollProgressRef} />
 
       {/* Stage 04: Raw Biogas Pipeline & Flow */}
-      <PipelineManifold />
+      <PipelineManifold scrollProgressRef={scrollProgressRef} />
 
       {/* Stage 05: Gas Cleaning & H2S Scrubbing */}
-      <GasCleaningSystem />
+      <GasCleaningSystem scrollProgressRef={scrollProgressRef} />
 
       {/* Stage 06: Biogas Upgrading (PSA & Membrane) */}
-      <BiogasUpgradingPSA />
+      <BiogasUpgradingPSA scrollProgressRef={scrollProgressRef} />
 
       {/* Stage 07: 250 BAR Compression & Hortonsphere */}
-      <CompressionStorage />
+      <CompressionStorage scrollProgressRef={scrollProgressRef} />
 
       {/* Stage 08: Final Bio-CBG Product & Dispatch */}
       <FinalProductDispatch />
 
       {/* Stage 09: Digestate Separation & Bio-Fertilizer Stream */}
-      <DigestateFertilizerStream />
+      <DigestateFertilizerStream scrollProgressRef={scrollProgressRef} />
 
       {/* 3. HIGH-ELEVATION SAFETY EMERGENCY FLARE STACK */}
       <group position={[10, 0, -26]}>

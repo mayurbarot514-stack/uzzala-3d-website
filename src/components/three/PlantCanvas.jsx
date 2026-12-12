@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { AdaptiveDpr } from '@react-three/drei';
 import * as THREE from 'three';
@@ -22,11 +22,11 @@ const CAMERA_WAYPOINTS = [
   [-74, 11, -36],
   [-65, 9, -29],
   [-42, 10, -20],
-  [-20, 13, 17],
+  [-25, 16, 24],
   [-2, 16, 14],
   [8, 13, 18],
   [22, 13, 13],
-  [35, 12, 14],
+  [31, 10, 12],
   [52, 11, -29],
   [68, 18, -20],
   [70, 20, -16],
@@ -40,11 +40,23 @@ const FOCUS_WAYPOINTS = [
   [-2, 12, 2],
   [11, 10, 4],
   [24, 8, 0],
-  [40, 8, 0],
+  [35, 3, 0],
   [51, 4, -14],
   [54, 4, -14],
   [48, 5, -6],
 ];
+
+function SceneFallback({ onCreated }) {
+  useEffect(() => {
+    onCreated();
+  }, [onCreated]);
+
+  return (
+    <div className="scene-fallback" aria-hidden="true">
+      <span>ENGINEERED FOR A CIRCULAR FUTURE</span>
+    </div>
+  );
+}
 
 function getPathProgressAtWaypoints(curve, pointCount) {
   const divisions = 200;
@@ -140,7 +152,7 @@ function ProductionCameraRig({ journeyProgressRef }) {
   return null;
 }
 
-export default function PlantCanvas({ journeyProgressRef }) {
+export default function PlantCanvas({ journeyProgressRef, onCreated }) {
   const isLowPowerDevice = useMemo(() => {
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 700;
     const hasLimitedCores =
@@ -152,34 +164,29 @@ export default function PlantCanvas({ journeyProgressRef }) {
   }, []);
 
   return (
-    <div id="journey-canvas" className="canvas-container">
-      <Canvas
-        className="journey-canvas"
-        shadows={!isLowPowerDevice}
-        dpr={isLowPowerDevice ? 0.8 : [1, 1.35]}
-        gl={{
-          antialias: false,
-          powerPreference: isLowPowerDevice ? 'low-power' : 'high-performance',
-          toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.15,
-        }}
-        fallback={
-          <div className="scene-fallback" aria-hidden="true">
-            <span>ENGINEERED FOR A CIRCULAR FUTURE</span>
-          </div>
-        }
-        camera={{
-          fov: 44,
-          near: 0.1,
-          far: 450,
-          position: [-74, 11, -36],
-        }}
-      >
-        <ProductionCameraRig journeyProgressRef={journeyProgressRef} />
-        <EnvironmentLighting />
-        <ProductionJourneyComplex scrollProgressRef={journeyProgressRef} />
-        <AdaptiveDpr pixelated={isLowPowerDevice} />
-      </Canvas>
-    </div>
+    <Canvas
+      className="journey-canvas"
+      onCreated={onCreated}
+      shadows={!isLowPowerDevice}
+      dpr={isLowPowerDevice ? 0.8 : [1, 1.35]}
+      gl={{
+        antialias: false,
+        powerPreference: isLowPowerDevice ? 'low-power' : 'high-performance',
+        toneMapping: THREE.ACESFilmicToneMapping,
+        toneMappingExposure: 1,
+      }}
+      fallback={<SceneFallback onCreated={onCreated} />}
+      camera={{
+        fov: 44,
+        near: 0.5,
+        far: 220,
+        position: [-74, 11, -36],
+      }}
+    >
+      <ProductionCameraRig journeyProgressRef={journeyProgressRef} />
+      <EnvironmentLighting />
+      <ProductionJourneyComplex scrollProgressRef={journeyProgressRef} />
+      <AdaptiveDpr pixelated={isLowPowerDevice} />
+    </Canvas>
   );
 }

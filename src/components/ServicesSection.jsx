@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Settings, CheckCircle2, ArrowRight, ShieldCheck, Cpu, HardHat, FileText, Wrench, Layers, Activity } from 'lucide-react';
 
-export default function ServicesSection() {
+export default function ServicesSection({ onNavigate }) {
   const [activeService, setActiveService] = useState(0);
 
   const services = [
@@ -212,13 +212,13 @@ export default function ServicesSection() {
 
         {/* Editorial Layout: Left Navigation List + Right Large Photographic Feature */}
         <div
+          className="services-feature-grid services-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'minmax(340px, 420px) 1fr',
             gap: '48px',
             alignItems: 'flex-start'
           }}
-          className="services-grid"
         >
           {/* Left Column: Interactive Service Selector */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -453,10 +453,7 @@ export default function ServicesSection() {
 
               {/* Consultation Link */}
               <button
-                onClick={() => {
-                  const el = document.getElementById('contact');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
+                onClick={() => onNavigate && onNavigate('contact')}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

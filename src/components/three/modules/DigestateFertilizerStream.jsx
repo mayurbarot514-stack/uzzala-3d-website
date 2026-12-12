@@ -1,12 +1,16 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import useDisposableMaterials from '../useDisposableMaterials';
 
 // SCENE 9: DIGESTATE SEPARATION & BIO-FERTILIZER SUB-PRODUCT STREAM (FOM & LFOM)
-export default function DigestateFertilizerStream() {
+export default function DigestateFertilizerStream({ scrollProgressRef }) {
   const screwAugerRef = useRef();
 
   useFrame((_, delta) => {
+    const progress = scrollProgressRef.current;
+    if (progress < 0.88 || progress > 1) return;
+
     // Rotate screw press auger shaft
     if (screwAugerRef.current) {
       screwAugerRef.current.rotation.x += delta * 3;
@@ -14,11 +18,14 @@ export default function DigestateFertilizerStream() {
   });
 
   // Materials
-  const darkSteel = new THREE.MeshStandardMaterial({ color: '#262A29', metalness: 0.85, roughness: 0.35 });
-  const stainlessSteel = new THREE.MeshStandardMaterial({ color: '#CBD5E1', metalness: 0.9, roughness: 0.2 });
-  const compostBrown = new THREE.MeshStandardMaterial({ color: '#3A2E26', roughness: 0.95 });
-  const concretePad = new THREE.MeshStandardMaterial({ color: '#1E2221', roughness: 0.85 });
-  const tankBlue = new THREE.MeshStandardMaterial({ color: '#1E40AF', metalness: 0.6, roughness: 0.35 });
+  const [darkSteel, stainlessSteel, compostBrown, concretePad, tankBlue] =
+    useDisposableMaterials(() => [
+      new THREE.MeshStandardMaterial({ color: '#262A29', metalness: 0.85, roughness: 0.35 }),
+      new THREE.MeshStandardMaterial({ color: '#CBD5E1', metalness: 0.9, roughness: 0.2 }),
+      new THREE.MeshStandardMaterial({ color: '#3A2E26', roughness: 0.95 }),
+      new THREE.MeshStandardMaterial({ color: '#1E2221', roughness: 0.85 }),
+      new THREE.MeshStandardMaterial({ color: '#1E40AF', metalness: 0.6, roughness: 0.35 }),
+    ]);
 
   return (
     <group position={[-16, 0, 20]}>

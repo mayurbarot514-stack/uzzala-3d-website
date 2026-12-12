@@ -5,6 +5,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
+      className="hero-section"
       style={{
         position: 'relative',
         minHeight: '100vh',

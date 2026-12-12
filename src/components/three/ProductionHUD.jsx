@@ -1,6 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronRight } from 'lucide-react';
-
 const stages = [
     {
       index: 1,
@@ -120,7 +118,7 @@ export default function ProductionHUD({ subscribeToProgress, onStageJump }) {
     [subscribeToProgress],
   );
 
-  if (scrollProgress > 0.98) return null;
+  if (scrollProgress < 0.08 || scrollProgress > 0.98) return null;
 
   const currentStageIndex = Math.min(
     Math.max(
@@ -130,6 +128,7 @@ export default function ProductionHUD({ subscribeToProgress, onStageJump }) {
     stages.length - 1
   );
   const current = stages[currentStageIndex];
+  const placeCardLeft = currentStageIndex % 2 === 0;
 
   return (
     <div
@@ -147,7 +146,7 @@ export default function ProductionHUD({ subscribeToProgress, onStageJump }) {
     >
       {/* TOP PRODUCTION HUD BAR */}
       <div
-        className="production-hud__top"
+        className={`production-hud__top${placeCardLeft ? ' is-card-left' : ' is-card-right'}`}
         style={{
           maxWidth: '1440px',
           width: '100%',
@@ -203,7 +202,7 @@ export default function ProductionHUD({ subscribeToProgress, onStageJump }) {
                   boxShadow: '0 0 8px #5ea170'
                 }}
               />
-              STAGE 0{current.index} OF 09
+              STAGE 0{current.index} OF 09 · {(scrollProgress * 100).toFixed(1)}%
             </div>
 
             <span
@@ -233,6 +232,7 @@ export default function ProductionHUD({ subscribeToProgress, onStageJump }) {
           <p className="production-hud__description">{current.description}</p>
 
           <div
+            className="production-hud__equipment"
             style={{
               fontSize: '12px',
               color: '#497D57',
@@ -317,71 +317,31 @@ export default function ProductionHUD({ subscribeToProgress, onStageJump }) {
         </div>
       </div>
 
-      {/* BOTTOM JOURNEY PROGRESS BAR */}
       <div
         className="production-hud__progress"
         style={{
-          maxWidth: '1440px',
-          width: '100%',
-          margin: '0 auto',
-          pointerEvents: 'auto'
+          position: 'absolute',
+          right: 0,
+          bottom: 0,
+          left: 0,
+          height: '2px',
+          background: 'rgba(191, 197, 195, 0.18)',
+          pointerEvents: 'none'
         }}
+        role="progressbar"
+        aria-label="Production camera journey progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(scrollProgress * 100)}
       >
         <div
-          className="production-hud__progress-card"
           style={{
-            background: 'rgba(15, 18, 17, 0.82)',
-            border: '1px solid rgba(191, 197, 195, 0.18)',
-            borderRadius: '12px',
-            padding: '12px 20px',
-            backdropFilter: 'blur(16px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '20px'
+            width: `${scrollProgress * 100}%`,
+            height: '100%',
+            background: '#5ea170',
+            transition: 'width 0.08s linear'
           }}
-        >
-          {/* Production Flow Breadcrumb */}
-          <div
-            className="production-hud__breadcrumb"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              fontSize: '11px',
-              fontFamily: 'var(--font-mono)',
-              color: '#BFC5C3',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap'
-            }}
-          >
-            <span style={{ color: '#497D57', fontWeight: 700 }}>PRODUCTION CYCLE:</span>
-            <span>RAW BIOMASS</span>
-            <ChevronRight size={12} color="#497D57" />
-            <span>SHREDDING</span>
-            <ChevronRight size={12} color="#497D57" />
-            <span>DIGESTER</span>
-            <ChevronRight size={12} color="#497D57" />
-            <span>H2S CLEANING</span>
-            <ChevronRight size={12} color="#497D57" />
-            <span>PSA UPGRADING</span>
-            <ChevronRight size={12} color="#497D57" />
-            <span style={{ color: '#8be0a0', fontWeight: 700 }}>BIO-CBG (250 BAR)</span>
-          </div>
-
-          {/* Scroll Progress Readout */}
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '11px',
-              color: 'rgba(191, 197, 195, 0.7)',
-              flexShrink: 0
-            }}
-          >
-            CAMERA SCROLL: {(scrollProgress * 100).toFixed(1)}%
-          </div>
-        </div>
+        />
       </div>
     </div>
   );

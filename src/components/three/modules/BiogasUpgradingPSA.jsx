@@ -1,12 +1,16 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import useDisposableMaterials from '../useDisposableMaterials';
 
 // SCENE 6: BIOGAS UPGRADING (TWIN-TOWER PSA WITH CMS 3K & MEMBRANE SEPARATION)
-export default function BiogasUpgradingPSA() {
+export default function BiogasUpgradingPSA({ scrollProgressRef }) {
   const co2VentParticlesRef = useRef();
 
   useFrame((_, delta) => {
+    const progress = scrollProgressRef.current;
+    if (progress < 0.58 || progress > 0.72) return;
+
     // Animate CO2 tail-gas vented overhead from regeneration tower
     if (co2VentParticlesRef.current) {
       const positions = co2VentParticlesRef.current.geometry.attributes.position.array;
@@ -31,26 +35,29 @@ export default function BiogasUpgradingPSA() {
   }, []);
 
   // Materials
-  const stainlessSteel = new THREE.MeshStandardMaterial({
-    color: '#D8DCDA',
-    metalness: 0.92,
-    roughness: 0.18
-  });
-  const darkSteel = new THREE.MeshStandardMaterial({
-    color: '#262A29',
-    metalness: 0.85,
-    roughness: 0.35
-  });
-  const chromePipe = new THREE.MeshStandardMaterial({
-    color: '#E2E8E6',
-    metalness: 0.95,
-    roughness: 0.12
-  });
-  const actuatorBlue = new THREE.MeshStandardMaterial({
-    color: '#1D4ED8',
-    metalness: 0.6,
-    roughness: 0.3
-  });
+  const [stainlessSteel, darkSteel, chromePipe, actuatorBlue] =
+    useDisposableMaterials(() => [
+      new THREE.MeshStandardMaterial({
+        color: '#D8DCDA',
+        metalness: 0.92,
+        roughness: 0.18,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#262A29',
+        metalness: 0.85,
+        roughness: 0.35,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#E2E8E6',
+        metalness: 0.95,
+        roughness: 0.12,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#1D4ED8',
+        metalness: 0.6,
+        roughness: 0.3,
+      }),
+    ]);
 
   return (
     <group position={[24, 0, 0]}>

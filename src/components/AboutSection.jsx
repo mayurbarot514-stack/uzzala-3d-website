@@ -68,6 +68,7 @@ export default function AboutSection() {
 
             {/* Filter Toggle */}
             <div
+              className="about-filter-tabs"
               style={{
                 display: 'inline-flex',
                 background: 'rgba(13, 15, 14, 0.8)',
@@ -119,6 +120,7 @@ export default function AboutSection() {
                 border: '1px solid rgba(73, 125, 87, 0.35)',
                 backdropFilter: 'blur(16px)'
               }}
+              className="company-profile-card"
             >
               <div>
                 <div
@@ -186,7 +188,10 @@ export default function AboutSection() {
                 </p>
 
                 {/* Verified Core Pillars */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '28px' }}>
+                <div
+                  className="company-profile__pillars"
+                  style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '28px' }}
+                >
                   {[
                     'Turnkey EPC Execution',
                     'CSTR & Plug-Flow Digesters',
@@ -287,6 +292,7 @@ export default function AboutSection() {
                 border: '1px solid rgba(96, 165, 250, 0.35)',
                 backdropFilter: 'blur(16px)'
               }}
+              className="company-profile-card"
             >
               {/* Authentic Facility Image */}
               <div style={{ position: 'relative', order: 2 }}>
@@ -401,7 +407,10 @@ export default function AboutSection() {
                 </p>
 
                 {/* Verified Core Capabilities */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '28px' }}>
+                <div
+                  className="company-profile__pillars"
+                  style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '28px' }}
+                >
                   {[
                     'Biogas generation and purification',
                     'PSA nitrogen plants',

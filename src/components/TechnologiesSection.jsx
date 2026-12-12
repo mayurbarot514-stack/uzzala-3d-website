@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Cpu, Zap, Wind, ShieldAlert, Layers, ArrowUpRight, Check, Droplets } from 'lucide-react';
 import SourcedImage from './SourcedImage.jsx';
 
-export default function TechnologiesSection() {
+export default function TechnologiesSection({ onNavigate }) {
   const [selectedTech, setSelectedTech] = useState(0);
 
   const technologies = [
@@ -243,6 +243,7 @@ export default function TechnologiesSection() {
 
         {/* Active Technology Deep Dive Display */}
         <div
+          className="technology-feature-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(440px, 1fr))',
@@ -298,6 +299,7 @@ export default function TechnologiesSection() {
                 gridTemplateColumns: '1fr 1fr',
                 gap: '12px'
               }}
+              className="technology-highlights"
             >
               {current.highlights.map((h, i) => (
                 <div
@@ -397,10 +399,7 @@ export default function TechnologiesSection() {
 
             {/* Action CTA */}
             <button
-              onClick={() => {
-                const el = document.getElementById('contact');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={() => onNavigate && onNavigate('contact')}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',

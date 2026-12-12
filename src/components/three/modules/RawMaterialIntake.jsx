@@ -1,20 +1,28 @@
-import React, { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import useDisposableMaterials from '../useDisposableMaterials';
 
 // SCENE 1: RAW MATERIAL ARRIVAL & UNLOADING
 export default function RawMaterialIntake() {
-  const truckWheelsRef = useRef();
-
   // Materials
-  const asphaltRoad = new THREE.MeshStandardMaterial({ color: '#1B1E1D', roughness: 0.9 });
-  const concretePad = new THREE.MeshStandardMaterial({ color: '#252928', roughness: 0.8 });
-  const strawYellow = new THREE.MeshStandardMaterial({ color: '#A38144', roughness: 0.95 });
-  const pressmudBrown = new THREE.MeshStandardMaterial({ color: '#4A3B32', roughness: 0.95 });
-  const truckCabRed = new THREE.MeshStandardMaterial({ color: '#3A5A40', metalness: 0.7, roughness: 0.3 });
-  const truckBedMetal = new THREE.MeshStandardMaterial({ color: '#5A605D', metalness: 0.8, roughness: 0.4 });
-  const wheelRubber = new THREE.MeshStandardMaterial({ color: '#111211', roughness: 0.9 });
-  const steelSafety = new THREE.MeshStandardMaterial({ color: '#EAB308', metalness: 0.3, roughness: 0.5 });
+  const [
+    asphaltRoad,
+    concretePad,
+    strawYellow,
+    pressmudBrown,
+    truckCabRed,
+    truckBedMetal,
+    wheelRubber,
+    steelSafety,
+  ] = useDisposableMaterials(() => [
+    new THREE.MeshStandardMaterial({ color: '#1B1E1D', roughness: 0.9 }),
+    new THREE.MeshStandardMaterial({ color: '#252928', roughness: 0.8 }),
+    new THREE.MeshStandardMaterial({ color: '#A38144', roughness: 0.95 }),
+    new THREE.MeshStandardMaterial({ color: '#4A3B32', roughness: 0.95 }),
+    new THREE.MeshStandardMaterial({ color: '#3A5A40', metalness: 0.7, roughness: 0.3 }),
+    new THREE.MeshStandardMaterial({ color: '#5A605D', metalness: 0.8, roughness: 0.4 }),
+    new THREE.MeshStandardMaterial({ color: '#111211', roughness: 0.9 }),
+    new THREE.MeshStandardMaterial({ color: '#EAB308', metalness: 0.3, roughness: 0.5 }),
+  ]);
 
   return (
     <group position={[-52, 0, -18]}>

@@ -1,36 +1,19 @@
 import React, { useEffect, useState } from 'react';
 
-export default function LoadingScreen({ onLoaded }) {
-  const [progress, setProgress] = useState(0);
-  const [statusText, setStatusText] = useState('PREPARING PLANT VISUALIZATION...');
+export default function LoadingScreen({ ready, onLoaded }) {
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    const statuses = [
-      'PREPARING PLANT VISUALIZATION...',
-      'SETTING UP THE SCROLL-DRIVEN CAMERA...',
-      'LOADING THE COMPANY OVERVIEW...',
-      'PREPARING TECHNOLOGY DETAILS...',
-      'FINISHING THE SCENE...',
-      'VISUALIZATION READY'
-    ];
+    if (!ready) return undefined;
 
-    let current = 0;
-    const interval = setInterval(() => {
-      current += 4;
-      if (current >= 100) {
-        current = 100;
-        clearInterval(interval);
-        setTimeout(() => setFading(true), 300);
-        setTimeout(() => onLoaded && onLoaded(), 850);
-      }
-      setProgress(current);
-      const textIndex = Math.min(Math.floor((current / 100) * statuses.length), statuses.length - 1);
-      setStatusText(statuses[textIndex]);
-    }, 45);
+    const fadeTimeout = window.setTimeout(() => setFading(true), 300);
+    const completeTimeout = window.setTimeout(onLoaded, 850);
 
-    return () => clearInterval(interval);
-  }, [onLoaded]);
+    return () => {
+      window.clearTimeout(fadeTimeout);
+      window.clearTimeout(completeTimeout);
+    };
+  }, [onLoaded, ready]);
 
   return (
     <div
@@ -119,14 +102,20 @@ export default function LoadingScreen({ onLoaded }) {
             marginBottom: '18px',
             position: 'relative'
           }}
+          role="progressbar"
+          aria-label="Preparing the 3D plant visualization"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={ready ? 100 : undefined}
         >
           <div
+            className={`loading-progress${ready ? ' is-complete' : ''}`}
             style={{
               height: '100%',
-              width: `${progress}%`,
+              width: ready ? '100%' : '34%',
               backgroundColor: '#497D57',
               boxShadow: '0 0 12px #5ea170',
-              transition: 'width 0.08s ease-out'
+              transition: 'width 0.35s ease-out'
             }}
           />
         </div>
@@ -141,9 +130,12 @@ export default function LoadingScreen({ onLoaded }) {
             fontSize: '11px',
             color: '#BFC5C3'
           }}
+          aria-live="polite"
         >
-          <span>{statusText}</span>
-          <span style={{ color: '#497D57', fontWeight: 700 }}>{progress}%</span>
+          <span>{ready ? 'VISUALIZATION READY' : 'INITIALIZING 3D SCENE...'}</span>
+          <span style={{ color: '#497D57', fontWeight: 700 }}>
+            {ready ? 'READY' : 'WAIT'}
+          </span>
         </div>
       </div>
     </div>

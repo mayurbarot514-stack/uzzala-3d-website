@@ -1,12 +1,16 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import useDisposableMaterials from '../useDisposableMaterials';
 
 // SCENE 5: GAS CLEANING & H2S BIOLOGICAL/CHEMICAL DESULFURIZATION
-export default function GasCleaningSystem() {
+export default function GasCleaningSystem({ scrollProgressRef }) {
   const impurityDripRef = useRef();
 
   useFrame((_, delta) => {
+    const progress = scrollProgressRef.current;
+    if (progress < 0.48 || progress > 0.62) return;
+
     // Animate falling condensed moisture & sulfur droplets
     if (impurityDripRef.current) {
       const positions = impurityDripRef.current.geometry.attributes.position.array;
@@ -32,26 +36,29 @@ export default function GasCleaningSystem() {
   }, []);
 
   // Materials
-  const stainlessSteel = new THREE.MeshStandardMaterial({
-    color: '#D8DCDA',
-    metalness: 0.9,
-    roughness: 0.2
-  });
-  const darkSteel = new THREE.MeshStandardMaterial({
-    color: '#262A29',
-    metalness: 0.85,
-    roughness: 0.35
-  });
-  const chromePipe = new THREE.MeshStandardMaterial({
-    color: '#E2E8E6',
-    metalness: 0.95,
-    roughness: 0.15
-  });
-  const pumpBlue = new THREE.MeshStandardMaterial({
-    color: '#2563EB',
-    metalness: 0.7,
-    roughness: 0.35
-  });
+  const [stainlessSteel, darkSteel, chromePipe, pumpBlue] =
+    useDisposableMaterials(() => [
+      new THREE.MeshStandardMaterial({
+        color: '#D8DCDA',
+        metalness: 0.9,
+        roughness: 0.2,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#262A29',
+        metalness: 0.85,
+        roughness: 0.35,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#E2E8E6',
+        metalness: 0.95,
+        roughness: 0.15,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#2563EB',
+        metalness: 0.7,
+        roughness: 0.35,
+      }),
+    ]);
 
   return (
     <group position={[10, 0, 4]}>

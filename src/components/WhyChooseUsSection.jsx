@@ -112,6 +112,7 @@ export default function WhyChooseUsSection() {
 
         {/* 6-Pillar Editorial Grid */}
         <div
+          className="why-choose-us-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',

@@ -1,4 +1,11 @@
-import React, { useCallback, useEffect, useState, useRef } from 'react';
+import React, {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useState,
+  useRef,
+} from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -6,7 +13,6 @@ import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import LoadingScreen from './components/LoadingScreen';
 import HeroSection from './components/HeroSection';
-import PlantCanvas from './components/three/PlantCanvas';
 import ProductionHUD from './components/three/ProductionHUD';
 import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
@@ -21,12 +27,16 @@ import { Activity, MapPin, Phone, Mail, ArrowUpRight, ChevronDown, Check, Zap, F
 
 gsap.registerPlugin(ScrollTrigger);
 
+const PlantCanvas = lazy(() => import('./components/three/PlantCanvas'));
+
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [sceneReady, setSceneReady] = useState(false);
   const scrollProgressRef = useRef(0);
   const progressListenersRef = useRef([]);
   const lenisInstanceRef = useRef(null);
   const scrollTriggerRef = useRef(null);
+  const prefersReducedMotionRef = useRef(false);
 
   const publishProgress = useCallback((progress) => {
     scrollProgressRef.current = progress;
@@ -44,13 +54,26 @@ export default function App() {
     };
   }, []);
 
+  const handleCanvasReady = useCallback(() => {
+    setSceneReady(true);
+  }, []);
+
+  const handleLoadingComplete = useCallback(() => {
+    setLoading(false);
+  }, []);
+
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    prefersReducedMotionRef.current = prefersReducedMotion;
+
     const lenis = new Lenis({
       duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
-      smoothWheel: true,
+      smoothWheel: !prefersReducedMotion,
       wheelMultiplier: 0.95
     });
 
@@ -99,8 +122,45 @@ export default function App() {
     const lenis = lenisInstanceRef.current;
     if (trigger && lenis) {
       const targetY = trigger.start + targetProgress * (trigger.end - trigger.start);
-      lenis.scrollTo(targetY, { duration: 1.5 });
+      lenis.scrollTo(targetY, {
+        duration: prefersReducedMotionRef.current ? 0 : 1.5,
+      });
     }
+  }, []);
+
+  const handleNavigate = useCallback((sectionId) => {
+    const section = document.getElementById(sectionId);
+    if (!section) {
+      console.error(`Navigation target "${sectionId}" was not found.`);
+      return;
+    }
+
+    const lenis = lenisInstanceRef.current;
+    if (lenis) {
+      lenis.scrollTo(section, {
+        duration: prefersReducedMotionRef.current ? 0 : 1.2,
+      });
+    } else {
+      section.scrollIntoView({ behavior: 'auto' });
+    }
+  }, []);
+
+  const handleContactSubmit = useCallback((event) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    const inquiry = [
+      `Name: ${formData.get('name')}`,
+      `Organization: ${formData.get('organization') || 'Not provided'}`,
+      `Email: ${formData.get('email')}`,
+      `Phone: ${formData.get('phone')}`,
+      `Technology: ${formData.get('technology')}`,
+      `Feedstock and capacity: ${formData.get('details') || 'Not provided'}`,
+    ].join('\n');
+    const subject = encodeURIComponent('Bio-CBG / Engineering Project Inquiry');
+    const body = encodeURIComponent(inquiry);
+
+    window.location.href = `mailto:info@airshuddhi.com?subject=${subject}&body=${body}`;
   }, []);
 
   return (
@@ -117,10 +177,12 @@ export default function App() {
       )}
 
       {/* Industrial Preloader */}
-      {loading && <LoadingScreen onLoaded={() => setLoading(false)} />}
+      {loading && (
+        <LoadingScreen ready={sceneReady} onLoaded={handleLoadingComplete} />
+      )}
 
       {/* Minimal Sticky Navigation */}
-      <Navbar />
+      <Navbar onNavigate={handleNavigate} />
 
       {/* Scrollable Content Layer */}
       <div className="content-layer">
@@ -128,7 +190,14 @@ export default function App() {
             --- COMPLETE 9-STAGE 3D INDUSTRIAL PRODUCTION JOURNEY SCROLL TRACK ---
             ========================================================================= */}
         <div id="hero-journey-container" style={{ position: 'relative' }}>
-          <PlantCanvas journeyProgressRef={scrollProgressRef} />
+          <div id="journey-canvas" className="canvas-container">
+            <Suspense fallback={null}>
+              <PlantCanvas
+                journeyProgressRef={scrollProgressRef}
+                onCreated={handleCanvasReady}
+              />
+            </Suspense>
+          </div>
 
           {/* Section 01: Hero Opening View */}
           <HeroSection />
@@ -741,22 +810,22 @@ export default function App() {
         <AboutSection />
 
         {/* Section D: Our Services (Verified EPC & Engineering Delivery) */}
-        <ServicesSection />
+        <ServicesSection onNavigate={handleNavigate} />
 
         {/* Section E: How The Technology Works (5-Step Renewable Gas Flow) */}
         <TechnologyJourneySection />
 
         {/* Section B: Verified Industrial Technologies */}
-        <TechnologiesSection />
+        <TechnologiesSection onNavigate={handleNavigate} />
 
         {/* Section C: Verified Products & Machinery */}
-        <ProductsSection />
+        <ProductsSection onNavigate={handleNavigate} />
 
         {/* Section F: Projects & Installations */}
-        <ProjectsSection />
+        <ProjectsSection onNavigate={handleNavigate} />
 
         {/* Section G: Industries We Serve */}
-        <IndustriesSection />
+        <IndustriesSection onNavigate={handleNavigate} />
 
         {/* Section H: Why Choose Us (Verifiable Strengths) */}
         <WhyChooseUsSection />
@@ -774,6 +843,7 @@ export default function App() {
         >
           <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
             <div
+              className="contact-layout"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))',
@@ -865,7 +935,11 @@ export default function App() {
                         Direct Engineering Phone Lines
                       </div>
                       <div style={{ fontSize: '13px', color: '#BFC5C3', fontFamily: 'var(--font-mono)' }}>
-                        +91 - 97242 41062 &bull; +91 - 80000 13545 &bull; +91 - 98982 32913
+                        <a href="tel:+919724241062" style={{ color: 'inherit' }}>+91 97242 41062</a>
+                        {' • '}
+                        <a href="tel:+918000013545" style={{ color: 'inherit' }}>+91 80000 13545</a>
+                        {' • '}
+                        <a href="tel:+919898232913" style={{ color: 'inherit' }}>+91 98982 32913</a>
                       </div>
                     </div>
                   </div>
@@ -887,7 +961,9 @@ export default function App() {
                         Email Enquiries
                       </div>
                       <div style={{ fontSize: '13px', color: '#BFC5C3', fontFamily: 'var(--font-mono)' }}>
-                        info@airshuddhi.com &bull; airshuddhi@gmail.com
+                        <a href="mailto:info@airshuddhi.com" style={{ color: 'inherit' }}>info@airshuddhi.com</a>
+                        {' • '}
+                        <a href="mailto:airshuddhi@gmail.com" style={{ color: 'inherit' }}>airshuddhi@gmail.com</a>
                       </div>
                     </div>
                   </div>
@@ -917,24 +993,24 @@ export default function App() {
                   Project Technical Inquiry
                 </h3>
                 <p style={{ fontSize: '13px', color: '#BFC5C3', marginBottom: '28px' }}>
-                  Submit your plant requirements for feasibility analysis, sizing calculations, and techno-commercial proposals.
+                  Complete the details below to open a pre-filled inquiry in your email app. Review it there and send it to our engineering team.
                 </p>
 
                 <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    alert('Thank you for reaching out. An engineering specialist will review your project parameters and contact you.');
-                  }}
+                  onSubmit={handleContactSubmit}
                   style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}
                 >
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                  <div className="contact-form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
+                      <label htmlFor="contact-name" style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
                         YOUR NAME *
                       </label>
                       <input
                         required
+                        id="contact-name"
                         type="text"
+                        name="name"
+                        autoComplete="name"
                         placeholder="e.g. Rajesh Sharma"
                         style={{
                           width: '100%',
@@ -949,11 +1025,14 @@ export default function App() {
                       />
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
+                      <label htmlFor="contact-organization" style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
                         ORGANIZATION / ENTERPRISE
                       </label>
                       <input
+                        id="contact-organization"
                         type="text"
+                        name="organization"
+                        autoComplete="organization"
                         placeholder="Company name"
                         style={{
                           width: '100%',
@@ -969,14 +1048,17 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                  <div className="contact-form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
+                      <label htmlFor="contact-email" style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
                         EMAIL ADDRESS *
                       </label>
                       <input
                         required
+                        id="contact-email"
                         type="email"
+                        name="email"
+                        autoComplete="email"
                         placeholder="name@company.com"
                         style={{
                           width: '100%',
@@ -991,12 +1073,15 @@ export default function App() {
                       />
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
+                      <label htmlFor="contact-phone" style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
                         PHONE / WHATSAPP *
                       </label>
                       <input
                         required
+                        id="contact-phone"
                         type="tel"
+                        name="phone"
+                        autoComplete="tel"
                         placeholder="+91 98765 43210"
                         style={{
                           width: '100%',
@@ -1013,10 +1098,12 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
+                    <label htmlFor="contact-technology" style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
                       TECHNOLOGY OF INTEREST
                     </label>
                     <select
+                      id="contact-technology"
+                      name="technology"
                       style={{
                         width: '100%',
                         padding: '12px 16px',
@@ -1041,11 +1128,13 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
+                    <label htmlFor="contact-details" style={{ display: 'block', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'rgba(191,197,195,0.7)', marginBottom: '6px' }}>
                       FEEDSTOCK TYPE & DAILY CAPACITY / DETAILS
                     </label>
                     <textarea
+                      id="contact-details"
                       rows={4}
+                      name="details"
                       placeholder="e.g. 50 TPD pressmud / cow dung, seeking 5 TPD CBG output with automotive bottling..."
                       style={{
                         width: '100%',
@@ -1083,7 +1172,7 @@ export default function App() {
                     onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
                     onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
                   >
-                    <span>Submit Project Details</span>
+                    <span>Continue in Email App</span>
                     <ArrowUpRight size={16} />
                   </button>
                 </form>

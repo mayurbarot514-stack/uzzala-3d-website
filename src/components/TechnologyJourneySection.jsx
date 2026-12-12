@@ -239,6 +239,7 @@ export default function TechnologyJourneySection() {
 
         {/* Active Step Feature Box */}
         <div
+          className="technology-journey-feature step-feature-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'minmax(380px, 1.1fr) 1fr',
@@ -251,7 +252,6 @@ export default function TechnologyJourneySection() {
             backdropFilter: 'blur(20px)',
             boxShadow: '0 24px 60px rgba(0,0,0,0.6)'
           }}
-          className="step-feature-grid"
         >
           {/* Left Column: Authentic Photography & Process Flow */}
           <div>

@@ -1,14 +1,18 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import useDisposableMaterials from '../useDisposableMaterials';
 
 // SCENE 2: PRE-PROCESSING MACHINERY (SHREDDER, CONVEYORS, SLURRY MIXER)
-export default function PreProcessingFacility() {
+export default function PreProcessingFacility({ scrollProgressRef }) {
   const shredderRotorRef = useRef();
   const mixerAgitatorRef = useRef();
   const materialFlowRef = useRef();
 
   useFrame((state, delta) => {
+    const progress = scrollProgressRef.current;
+    if (progress < 0.18 || progress > 0.33) return;
+
     // Rotate industrial shredder shafts
     if (shredderRotorRef.current) {
       shredderRotorRef.current.rotation.x += delta * 4;
@@ -24,12 +28,15 @@ export default function PreProcessingFacility() {
   });
 
   // Materials
-  const machineGreen = new THREE.MeshStandardMaterial({ color: '#2B4A34', metalness: 0.65, roughness: 0.35 });
-  const darkSteel = new THREE.MeshStandardMaterial({ color: '#222524', metalness: 0.85, roughness: 0.3 });
-  const rubberBelt = new THREE.MeshStandardMaterial({ color: '#151716', roughness: 0.95 });
-  const strawYellow = new THREE.MeshStandardMaterial({ color: '#9E7E45', roughness: 0.9 });
-  const slurryBrown = new THREE.MeshStandardMaterial({ color: '#3E3129', roughness: 0.7 });
-  const stainlessSteel = new THREE.MeshStandardMaterial({ color: '#CBD5E1', metalness: 0.9, roughness: 0.2 });
+  const [machineGreen, darkSteel, rubberBelt, strawYellow, slurryBrown, stainlessSteel] =
+    useDisposableMaterials(() => [
+      new THREE.MeshStandardMaterial({ color: '#2B4A34', metalness: 0.65, roughness: 0.35 }),
+      new THREE.MeshStandardMaterial({ color: '#222524', metalness: 0.85, roughness: 0.3 }),
+      new THREE.MeshStandardMaterial({ color: '#151716', roughness: 0.95 }),
+      new THREE.MeshStandardMaterial({ color: '#9E7E45', roughness: 0.9 }),
+      new THREE.MeshStandardMaterial({ color: '#3E3129', roughness: 0.7 }),
+      new THREE.MeshStandardMaterial({ color: '#CBD5E1', metalness: 0.9, roughness: 0.2 }),
+    ]);
 
   return (
     <group position={[-34, 0, -10]}>

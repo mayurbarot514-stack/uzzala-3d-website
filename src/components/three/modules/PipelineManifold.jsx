@@ -1,9 +1,10 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import useDisposableMaterials from '../useDisposableMaterials';
 
 // SCENE 4: RAW BIOGAS OVERHEAD PIPELINE MANIFOLD & STREAMING PARTICLES
-export default function PipelineManifold() {
+export default function PipelineManifold({ scrollProgressRef }) {
   const gasStreamRef = useRef();
 
   // Create stream of animated glowing gas particles along the pipe trajectory
@@ -20,6 +21,9 @@ export default function PipelineManifold() {
   }, []);
 
   useFrame((_, delta) => {
+    const progress = scrollProgressRef.current;
+    if (progress < 0.38 || progress > 0.52) return;
+
     if (gasStreamRef.current) {
       const positions = gasStreamRef.current.geometry.attributes.position.array;
       for (let i = 0; i < particleCount; i++) {
@@ -33,26 +37,30 @@ export default function PipelineManifold() {
   });
 
   // Materials
-  const chromePiping = new THREE.MeshStandardMaterial({
-    color: '#E2E8E6',
-    metalness: 0.95,
-    roughness: 0.15
-  });
-  const pipeSteel = new THREE.MeshStandardMaterial({
-    color: '#94A3B8',
-    metalness: 0.88,
-    roughness: 0.25
-  });
-  const darkSupport = new THREE.MeshStandardMaterial({
-    color: '#1E293B',
-    metalness: 0.8,
-    roughness: 0.4
-  });
-  const valveRed = new THREE.MeshStandardMaterial({
-    color: '#DC2626',
-    metalness: 0.5,
-    roughness: 0.3
-  });
+  const [chromePiping, pipeSteel, darkSupport, valveRed] = useDisposableMaterials(
+    () => [
+      new THREE.MeshStandardMaterial({
+        color: '#E2E8E6',
+        metalness: 0.95,
+        roughness: 0.15,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#94A3B8',
+        metalness: 0.88,
+        roughness: 0.25,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#1E293B',
+        metalness: 0.8,
+        roughness: 0.4,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#DC2626',
+        metalness: 0.5,
+        roughness: 0.3,
+      }),
+    ],
+  );
 
   return (
     <group position={[-1, 0, 2]}>

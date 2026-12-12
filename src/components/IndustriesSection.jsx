@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Layers, ShieldCheck, ArrowUpRight, Flame, Wind, Sparkles, Building2, Factory } from 'lucide-react';
 
-export default function IndustriesSection() {
+export default function IndustriesSection({ onNavigate }) {
   const [activeTab, setActiveTab] = useState(0);
 
   const industries = [
@@ -360,10 +360,7 @@ export default function IndustriesSection() {
 
             {/* Action Button */}
             <button
-              onClick={() => {
-                const el = document.getElementById('contact');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={() => onNavigate && onNavigate('contact')}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',

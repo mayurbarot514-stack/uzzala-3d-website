@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Check, ShieldCheck, Filter, Layers, Wrench, ChevronRight } from 'lucide-react';
 import SourcedImage from './SourcedImage.jsx';
 
-export default function ProductsSection() {
+export default function ProductsSection({ onNavigate }) {
   const [filter, setFilter] = useState('all'); // 'all' | 'uzzala' | 'airshuddhi'
 
   const products = [
@@ -233,6 +233,7 @@ export default function ProductsSection() {
 
           {/* Company Filter Tabs */}
           <div
+            className="products-filter-tabs"
             style={{
               display: 'inline-flex',
               background: 'rgba(13, 15, 14, 0.8)',
@@ -269,6 +270,7 @@ export default function ProductsSection() {
 
         {/* Product Cards Grid */}
         <div
+          className="products-card-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))',
@@ -397,10 +399,7 @@ export default function ProductsSection() {
 
                 {/* Action Button */}
                 <button
-                  onClick={() => {
-                    const el = document.getElementById('contact');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
+                  onClick={() => onNavigate && onNavigate('contact')}
                   style={{
                     width: '100%',
                     padding: '12px',

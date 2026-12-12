@@ -1,12 +1,16 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import useDisposableMaterials from '../useDisposableMaterials';
 
 // SCENE 7: MULTI-STAGE COMPRESSION (250 BAR) & HIGH-PRESSURE HORTONSPHERE STORAGE
-export default function CompressionStorage() {
+export default function CompressionStorage({ scrollProgressRef }) {
   const compressorFlywheelRef = useRef();
 
   useFrame((_, delta) => {
+    const progress = scrollProgressRef.current;
+    if (progress < 0.68 || progress > 0.82) return;
+
     // Fast flywheel rotation of reciprocating compressor
     if (compressorFlywheelRef.current) {
       compressorFlywheelRef.current.rotation.z += delta * 6;
@@ -14,26 +18,29 @@ export default function CompressionStorage() {
   });
 
   // Materials
-  const stainlessSteel = new THREE.MeshStandardMaterial({
-    color: '#D8DCDA',
-    metalness: 0.92,
-    roughness: 0.18
-  });
-  const darkSteel = new THREE.MeshStandardMaterial({
-    color: '#262A29',
-    metalness: 0.85,
-    roughness: 0.35
-  });
-  const compressorGreen = new THREE.MeshStandardMaterial({
-    color: '#234E35',
-    metalness: 0.7,
-    roughness: 0.3
-  });
-  const highPressureRed = new THREE.MeshStandardMaterial({
-    color: '#B91C1C',
-    metalness: 0.4,
-    roughness: 0.4
-  });
+  const [stainlessSteel, darkSteel, compressorGreen, highPressureRed] =
+    useDisposableMaterials(() => [
+      new THREE.MeshStandardMaterial({
+        color: '#D8DCDA',
+        metalness: 0.92,
+        roughness: 0.18,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#262A29',
+        metalness: 0.85,
+        roughness: 0.35,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#234E35',
+        metalness: 0.7,
+        roughness: 0.3,
+      }),
+      new THREE.MeshStandardMaterial({
+        color: '#B91C1C',
+        metalness: 0.4,
+        roughness: 0.4,
+      }),
+    ]);
 
   return (
     <group position={[40, 0, 0]}>
@@ -58,12 +65,12 @@ export default function CompressionStorage() {
         </mesh>
 
         {/* High-Speed Rotating Compressor Flywheel (Visible on side) */}
-        <group ref={compressorFlywheelRef} position={[3.1, 2.5, 0]}>
-          <mesh rotation={[0, Math.PI / 2, 0]}>
+        <group ref={compressorFlywheelRef} position={[2.2, 2.5, 2.4]}>
+          <mesh>
             <torusGeometry args={[1.2, 0.15, 12, 24]} />
             <primitive object={stainlessSteel} attach="material" />
           </mesh>
-          <mesh rotation={[0, Math.PI / 2, 0]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[0.08, 0.08, 2.3, 8]} />
             <primitive object={stainlessSteel} attach="material" />
           </mesh>

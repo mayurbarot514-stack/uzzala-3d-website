@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Cpu, Menu, X } from 'lucide-react';
 
-export default function Navbar() {
+export default function Navbar({ onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -14,10 +14,8 @@ export default function Navbar() {
   }, []);
 
   const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (onNavigate) onNavigate(id);
+    else document.getElementById(id)?.scrollIntoView({ behavior: 'auto' });
     setMenuOpen(false);
   };
 

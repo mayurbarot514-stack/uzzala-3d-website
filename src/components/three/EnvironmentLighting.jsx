@@ -1,6 +1,29 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useThree } from '@react-three/fiber';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import * as THREE from 'three';
 
 export default function EnvironmentLighting() {
+  const { gl, scene } = useThree();
+
+  useEffect(() => {
+    const roomEnvironment = new RoomEnvironment();
+    const pmremGenerator = new THREE.PMREMGenerator(gl);
+    const environmentTarget = pmremGenerator.fromScene(roomEnvironment, 0.04);
+    const previousEnvironment = scene.environment;
+
+    scene.environment = environmentTarget.texture;
+    roomEnvironment.dispose();
+    pmremGenerator.dispose();
+
+    return () => {
+      if (scene.environment === environmentTarget.texture) {
+        scene.environment = previousEnvironment;
+      }
+      environmentTarget.dispose();
+    };
+  }, [gl, scene]);
+
   return (
     <>
       {/* Balanced sky/ground industrial ambient tone */}
@@ -12,8 +35,8 @@ export default function EnvironmentLighting() {
         intensity={2.2}
         color="#FAF8F5"
         castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
         shadow-camera-near={0.5}
         shadow-camera-far={220}
         shadow-camera-left={-70}
@@ -29,21 +52,14 @@ export default function EnvironmentLighting() {
       {/* Sustainable green environmental ground bounce */}
       <directionalLight position={[0, -20, 0]} intensity={0.35} color="#497D57" />
 
-      {/* Tactical spot light highlighting central CSTR Digester */}
+      {/* Focused fill for the central equipment corridor */}
       <spotLight
         position={[10, 38, 22]}
         angle={0.65}
         penumbra={0.85}
-        intensity={2.8}
+        intensity={1.8}
         color="#FFFFFF"
-        castShadow
       />
-
-      {/* Industrial status and safety illumination accent lights */}
-      <pointLight position={[-15, 14, 5]} intensity={1.8} distance={28} color="#4ade80" />
-      <pointLight position={[24, 12, 2]} intensity={1.5} distance={24} color="#60a5fa" />
-      <pointLight position={[40, 10, -2]} intensity={1.4} distance={22} color="#38bdf8" />
-      <pointLight position={[10, 28, -26]} intensity={3.0} distance={35} color="#fb923c" />
 
       {/* Atmospheric industrial horizon depth fog */}
       <fog attach="fog" args={['#0F1211', 40, 150]} />

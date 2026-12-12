@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MapPin, ArrowUpRight, CheckCircle2, ShieldCheck, Factory, Gauge } from 'lucide-react';
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ onNavigate }) {
   const [filter, setFilter] = useState('all'); // 'all' | 'uzzala' | 'airshuddhi'
 
   const projects = [
@@ -179,6 +179,7 @@ export default function ProjectsSection() {
 
           {/* Filter Tabs */}
           <div
+            className="projects-filter-tabs"
             style={{
               display: 'inline-flex',
               background: 'rgba(13, 15, 14, 0.8)',
@@ -394,10 +395,7 @@ export default function ProjectsSection() {
 
                 {/* Consultation Link */}
                 <button
-                  onClick={() => {
-                    const el = document.getElementById('contact');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
+                  onClick={() => onNavigate && onNavigate('contact')}
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
