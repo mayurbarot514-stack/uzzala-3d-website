@@ -1,0 +1,178 @@
+{
+  "provenance": {
+    "title": "Uzzala Bio Energy Solutions & Airshuddhi Engineers Real Photographic Inventory",
+    "updated": "2026-11-24",
+    "categories": {
+      "authentic_brand_identity": [
+        {
+          "file": "public/images/uzzala/uzzala-logo.png",
+          "company": "Uzzala Bio Energy Solutions",
+          "origin": "https://www.uzzalabioenergy.com/assets/img/logo.png",
+          "description": "Official company logo of Uzzala Bio Energy Solutions"
+        },
+        {
+          "file": "public/images/airshuddhi/airshuddhi-logo.png",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/logo.png",
+          "description": "Official corporate logo of Airshuddhi Engineers"
+        }
+      ],
+      "authentic_installations_and_projects": [
+        {
+          "file": "public/images/projects/uzzala-project-jansath-muzaffarnagar.jpg",
+          "company": "Uzzala Bio Energy Solutions",
+          "origin": "https://www.uzzalabioenergy.com/assets/img/gallery/1.jpg",
+          "description": "6 TPD Multifeed Dry Digestion Bio-CBG Plant in Jansath, Muzaffarnagar, Uttar Pradesh (Radha Raman Green Energy / IGL)"
+        },
+        {
+          "file": "public/images/projects/uzzala-project-gulbarga-pressmud.jpg",
+          "company": "Uzzala Bio Energy Solutions",
+          "origin": "https://www.uzzalabioenergy.com/assets/img/gallery/2.jpg",
+          "description": "6 TPD Pressmud CSTR Bio-CBG Refinery in Gulbarga, Karnataka"
+        },
+        {
+          "file": "public/images/projects/uzzala-project-maharashtra-cbg.jpg",
+          "company": "Uzzala Bio Energy Solutions",
+          "origin": "https://www.uzzalabioenergy.com/assets/img/gallery/3.jpg",
+          "description": "Sugar Mill Agro-Residue Bio-CBG Installation in Maharashtra"
+        },
+        {
+          "file": "public/images/projects/airshuddhi-psa-purification-gujarat.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/gallery/68.jpg",
+          "description": "Commercial PSA Biogas Purification Skid installation in Gujarat"
+        },
+        {
+          "file": "public/images/projects/airshuddhi-skid-installation-site.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/gallery/70.jpg",
+          "description": "Commercial Skid Module Assembly and Field Setup"
+        },
+        {
+          "file": "public/images/projects/airshuddhi-psa-nitrogen-industrial.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/gallery/72.jpg",
+          "description": "On-Site High-Pressure PSA Nitrogen Generator Package"
+        },
+        {
+          "file": "public/images/projects/airshuddhi-h2s-scrubber-installation.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/gallery/75.jpg",
+          "description": "Biological H2S Desulfurization Scrubbing Column Installation"
+        }
+      ],
+      "authentic_products_and_technologies": [
+        {
+          "file": "public/images/uzzala/uzzala-plug-flow-digester.jpg",
+          "company": "Uzzala Bio Energy Solutions",
+          "origin": "https://www.uzzalabioenergy.com/assets/img/homeservice/home-service2.jpg",
+          "description": "Arciplug® multi-feed plug-flow anaerobic digester for dry biomass and crop straw"
+        },
+        {
+          "file": "public/images/uzzala/uzzala-cstr-digester.jpg",
+          "company": "Uzzala Bio Energy Solutions",
+          "origin": "https://www.uzzalabioenergy.com/assets/img/homeservice/home-service1.jpg",
+          "description": "Continuous Stirred Tank Reactor (CSTR) vertical digestion tank with agitation motor"
+        },
+        {
+          "file": "public/images/uzzala/uzzala-organic-bio-fertilizer.jpg",
+          "company": "Uzzala Bio Energy Solutions",
+          "origin": "https://www.uzzalabioenergy.com/assets/img/fertilizer-img1.jpg",
+          "description": "Solid fermented organic manure (FOM) bio-fertilizer sub-products from biogas residue"
+        },
+        {
+          "file": "public/images/airshuddhi/airshuddhi-biogas-purification-plant.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/product/Bio-Gas-Purification-Plant.jpg",
+          "description": "Twin-tower PSA biogas purification plant module with automated pneumatic valves"
+        },
+        {
+          "file": "public/images/airshuddhi/airshuddhi-psa-nitrogen-gas-plant.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/product/PSA-Nitrogen-Gas-Plant.jpg",
+          "description": "On-site PSA nitrogen gas generation skid with Carbon Molecular Sieves (CMS)"
+        },
+        {
+          "file": "public/images/airshuddhi/airshuddhi-psa-oxygen-gas-plant.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/product/PSA-Oxygen-Gas-Plant.jpg",
+          "description": "On-site PSA & VPSA oxygen gas generation plant with zeolite sieves"
+        },
+        {
+          "file": "public/images/airshuddhi/airshuddhi-h2s-biogas-scrubber.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/product/H2S-Biogas-Scrubber.jpg",
+          "description": "Biological and chemical H2S desulfurization scrubbing column"
+        },
+        {
+          "file": "public/images/airshuddhi/airshuddhi-membrane-separation.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/product/Membrane-Biogas-Separation-Technology.jpg",
+          "description": "Polymeric hollow-fiber membrane biogas separation skid"
+        },
+        {
+          "file": "public/images/airshuddhi/airshuddhi-biogas-storage-balloon.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/product/Double-Membrane-Biogas-Balloon.jpg",
+          "description": "Industrial double-membrane ground-mounted biogas storage gasholder"
+        },
+        {
+          "file": "public/images/airshuddhi/airshuddhi-cng-booster-compressor.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/product/CNG-Booster-Compressor.jpg",
+          "description": "Multi-stage 250 BAR CNG booster compressor for cascade filling"
+        },
+        {
+          "file": "public/images/airshuddhi/airshuddhi-air-dryers-pressure-vessels.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/product/Air-Dryers-Pressure-Vessels.jpg",
+          "description": "Heatless desiccant air dryers and ASME pressure surge vessels"
+        }
+      ],
+      "authentic_industry_applications": [
+        {
+          "file": "public/images/industries/industry-automotive-cbg.jpg",
+          "company": "Airshuddhi & Uzzala",
+          "origin": "https://www.airshuddhi.com/assets/img/app/5.jpg",
+          "description": "Automotive Clean Transportation and Bio-CBG Vehicle Fuel Dispensing"
+        },
+        {
+          "file": "public/images/industries/industry-chemical.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/app/1.jpg",
+          "description": "Chemical and Petrochemical Inert Gas Purging and Tank Blanketing"
+        },
+        {
+          "file": "public/images/industries/industry-food-packaging.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/app/2.jpg",
+          "description": "Food Processing and Modified Atmosphere Packaging (MAP)"
+        },
+        {
+          "file": "public/images/industries/industry-pharmaceutical.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/app/3.jpg",
+          "description": "Pharmaceuticals and API Formulation Inert Blanketing"
+        },
+        {
+          "file": "public/images/industries/industry-metallurgical.jpg",
+          "company": "Airshuddhi Engineers",
+          "origin": "https://www.airshuddhi.com/assets/img/app/4.jpg",
+          "description": "Metallurgical Heat Treatment Furnaces and Oxygen-Free Annealing"
+        },
+        {
+          "file": "public/images/industries/industry-agriculture-biomass.jpg",
+          "company": "Uzzala Bio Energy",
+          "origin": "https://www.airshuddhi.com/assets/img/app/6.jpg",
+          "description": "Agricultural Biomass Ingestion and Stubble Burning Mitigation"
+        },
+        {
+          "file": "public/images/industries/industry-industrial-energy.jpg",
+          "company": "Airshuddhi & Uzzala",
+          "origin": "https://www.airshuddhi.com/assets/img/app/7.jpg",
+          "description": "Industrial Boiler and Captive Power Thermal Bio-Methane Energy"
+        }
+      ]
+    }
+  }
+}
